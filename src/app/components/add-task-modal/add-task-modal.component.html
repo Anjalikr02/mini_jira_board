@@ -1,0 +1,23 @@
+<h3 mat-dialog-title>Add Task</h3>
+<div mat-dialog-content>
+  <form [formGroup]="form">
+    <div class="mb-2">
+      <input matInput placeholder="Task ID" class="form-control" formControlName="id" />
+    </div>
+    <div class="mb-2">
+      <input matInput placeholder="Title" class="form-control" formControlName="title" />
+    </div>
+    <div class="mb-2">
+      <textarea matInput rows="3" placeholder="Description" class="form-control" formControlName="description"></textarea>
+    </div>
+    <div class="mb-2">
+      <select class="form-select" formControlName="column">
+        <option *ngFor="let c of columns" [value]="c.key">{{c.label}}</option>
+      </select>
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions class="d-flex justify-content-end">
+  <button class="btn btn-light me-2" (click)="cancel()">Cancel</button>
+  <button class="btn btn-primary" (click)="save()" [disabled]="!form.valid">Add</button>
+</div>

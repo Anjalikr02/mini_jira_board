@@ -1,0 +1,37 @@
+<div class="d-flex h-100" style="min-height:100vh;">
+  <div class="sidebar bg-primary text-white p-3" style="width:220px;">
+    <h5>Design team</h5>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link text-white" href="#">Roadmap</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#">Board</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#" (click)="openAdd()">Add Item</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#" (click)="logout()">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="board flex-fill p-4" style="background:#f2f6f5;">
+    <div class="d-flex align-items-center mb-3">
+      <h3 class="me-auto">✨ Jira board (Vetty) ✨</h3>
+      <button class="btn btn-outline-secondary" (click)="openAdd()">+ Add Task</button>
+    </div>
+
+    <div class="row gx-3">
+      <div class="col" *ngFor="let col of columns">
+        <div class="card column-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <strong>{{col.label}}</strong>
+            <button class="btn btn-sm btn-outline-primary" (click)="openAdd(col.key)">+</button>
+          </div>
+          <div class="card-body" cdkDropList [cdkDropListData]="col.tasks" (cdkDropListDropped)="drop($event, col.key)">
+            <div class="task-card mb-2" *ngFor="let t of col.tasks; let i = index" cdkDrag>
+              <div><strong>{{t.title}}</strong></div>
+              <div class="small text-muted">#{{t.id}}</div>
+              <div class="small">{{t.description}}</div>
+            </div>
+            <div *ngIf="col.tasks.length === 0" class="text-muted small">No tasks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
